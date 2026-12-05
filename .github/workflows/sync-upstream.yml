@@ -1,0 +1,27 @@
+name: Auto Sync Upstream
+
+on:
+  schedule:
+    - cron: "17 * * * *" # Check every hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout my fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync original repository
+        run: |
+          git remote add upstream https://github.com/DevOpswith-Kosa/devsecops-lab-devopswithkosa.git
+          git fetch upstream main
+          git checkout main
+          git merge --ff-only upstream/main
+          git push origin main
